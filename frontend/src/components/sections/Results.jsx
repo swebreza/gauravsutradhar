@@ -13,7 +13,7 @@ export default function Results() {
               Numbers that compound.
             </h2>
             <p className="text-white/55 mt-5 text-[15px] leading-relaxed">
-              Nearly a decade of consistent delivery across enterprise, edtech, fintech and consumer brands.
+              Nearly a decade of consistent delivery across enterprise, startups, edtech, fintech, consumer brands, cybersecurity, healthcare, and regulated industries.
             </p>
           </div>
           <div className="mt-10 flex flex-wrap gap-2">

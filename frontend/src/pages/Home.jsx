@@ -16,7 +16,7 @@ export default function Home() {
       <Hero />
       <TrustBar />
       <WhatIDo />
-      <Showreel />
+      {/* <Showreel /> */}
       <PortfolioPreview />
       <Results />
       <CurrentRole />

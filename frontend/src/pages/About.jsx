@@ -23,18 +23,18 @@ export default function About() {
           <div className="lg:col-span-5 relative">
             <div className="aspect-[4/5] rounded-3xl overflow-hidden glass">
               <img
-                src={PROFILE.portrait}
+                src="/about.jpg"
                 alt="Gourav Sutradhar portrait"
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="absolute -bottom-6 -left-6 hidden md:block glass-strong rounded-2xl p-6 flex gap-8">
               <div>
-                <p className="font-display font-extrabold text-3xl text-[#9aaeff]">8+</p>
+                <p className="font-display font-extrabold text-3xl text-[#9aaeff]">10+</p>
                 <p className="font-mono-label text-[10px] text-white/45 mt-1">Years</p>
               </div>
               <div className="border-l border-white/10 pl-8">
-                <p className="font-display font-extrabold text-3xl text-white">120+</p>
+                <p className="font-display font-extrabold text-3xl text-white">300+</p>
                 <p className="font-mono-label text-[10px] text-white/45 mt-1">Projects</p>
               </div>
             </div>

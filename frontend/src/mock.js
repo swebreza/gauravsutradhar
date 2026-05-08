@@ -4,11 +4,11 @@ export const PROFILE = {
   name: "Gourav Sutradhar",
   initials: "GS",
   title: "Creative Producer · Cinematographer · Editor · AI Content",
-  location: "Bangalore / Mumbai · India",
-  experience: "8+ Years",
+  location: " Mumbai / Bangalore / Hyderabad · India",
+  experience: "10+ Years",
   currentCompany: "Accenture",
   availability: "Open for strategic full-time roles, consulting & freelance retainers.",
-  noticePeriod: "Flexible · Immediate for the right opportunity",
+  noticePeriod: "2 Months · Open to early transition for the right opportunity",
   email: "gauravsutradhar70@gmail.com",
   phonePrimary: "+91 99346 52654",
   phoneSecondary: "+91 62047 56593",
@@ -18,7 +18,7 @@ export const PROFILE = {
   portrait:
     "https://images.unsplash.com/photo-1670411952195-fffeca152dd2?auto=format&fit=crop&w=1200&q=80",
   heroBg:
-    "https://images.unsplash.com/photo-1704580115974-64d5a2f32195?auto=format&fit=crop&w=2000&q=80",
+    "/heroboy.png",
   showreelCover:
     "https://images.unsplash.com/photo-1704580104899-e99a78c4804b?auto=format&fit=crop&w=2000&q=80",
   editingSuite:
@@ -44,6 +44,13 @@ export const TRUST_LOGOS = [
   "Bewakoof",
   "Tradejini",
   "Radware",
+  "Movate",
+"Dice Academy",
+"Cosmos",
+"Target Test Prep",
+"Dekho Andaman",
+"Red Wolf",
+"Log9 Materials",
 ];
 
 export const SERVICES_HIRING = [
@@ -53,6 +60,8 @@ export const SERVICES_HIRING = [
   { title: "Media Operations", desc: "Workflow, asset, and team operations for high-volume output.", icon: "Settings2" },
   { title: "Brand Storytelling", desc: "Crafting narratives that resonate with humans and algorithms.", icon: "BookOpen" },
   { title: "Team Building", desc: "Hiring, mentoring, and leading creative pods that ship.", icon: "Users" },
+  { title: "Visual Artist", desc: "Crafting striking visuals that communicate ideas and elevate brand identity.", icon: "Paintbrush" },
+  { title: "Creative Director", desc: "Shaping vision, guiding teams, and delivering cohesive creative that drives impact." },
 ];
 
 export const SERVICES_FREELANCE = [
@@ -96,15 +105,15 @@ export const PORTFOLIO_CATEGORIES = [
 ];
 
 export const STATS = [
-  { value: "8+", label: "Years of Experience" },
-  { value: "100+", label: "Projects Delivered" },
+  { value: "10+", label: "Years of Experience" },
+  { value: "300+", label: "Projects Delivered" },
   { value: "50M+", label: "Views Generated" },
   { value: "15+", label: "Brands Partnered" },
 ];
 
 export const WHY_HIRE_ME = [
   { title: "Creativity meets business", desc: "Decisions backed by metrics, taste, and audience psychology.", icon: "Target" },
-  { title: "Lead or execute", desc: "Comfortable directing pods of 15+ or shipping solo overnight.", icon: "Users" },
+  { title: "Lead or execute", desc: "Comfortable directing pods of 50+ or shipping solo overnight.", icon: "Users" },
   { title: "Deadline-proof", desc: "Enterprise-grade timelines without sacrificing craft.", icon: "Timer" },
   { title: "AI + Traditional craft", desc: "Generative pipelines layered on classical filmmaking.", icon: "Cpu" },
   { title: "Performance-led", desc: "Every cut, every frame engineered for outcomes.", icon: "TrendingUp" },
@@ -112,7 +121,7 @@ export const WHY_HIRE_ME = [
 ];
 
 export const EXPERIENCE = [
-  { role: "Senior Creative Strategist", company: "Accenture", period: "2021 — Present", desc: "Leading multi-million dollar content strategies for global enterprise clients. Pioneering AI-enhanced production pipelines that reduced turnaround by 40%.", tags: ["Enterprise", "AI Workflows", "Leadership"] },
+  { role: "Visual Design Senior Analyst", company: "Accenture", period: "2021 — Present", desc: "Leading multi-million dollar content strategies for global enterprise clients. Pioneering AI-enhanced production pipelines that reduced turnaround by 40%.", tags: ["Enterprise", "AI Workflows", "Leadership"] },
   { role: "Lead Producer & Editor", company: "Independent / Studio Partners", period: "2018 — 2021", desc: "Directed visual aesthetics across fashion, fintech, and edtech films. Managed crews of 15+ and full post-production lifecycles.", tags: ["Direction", "Post", "Crew"] },
   { role: "Content Producer", company: "Freelance · Startups", period: "2016 — 2018", desc: "Built brand identities for early-stage tech companies. Lean, high-velocity production maximizing impact under constraint.", tags: ["Startups", "Storytelling"] },
 ];
@@ -121,12 +130,13 @@ export const TOOLKIT = [
   "Concept & Strategy",
   "Scripting",
   "Shoot Planning",
-  "Cinematography",
-  "Editing (Premiere · Resolve)",
-  "Color (DCI-P3)",
+  "Editing (Premiere Pro · Final Cut Pro · DaVinci Resolve)",
+  "Motion Graphics (After Effects · Apple Motion)",
+  "Direction",
+  "Graphic Design (Photoshop · Illustrator · InDesign · Lightroom · Canva)",
+  "AI Workflows (Runway · Stable Diffusion · Leonardo · Gemini · Claude · Adobe Firefly · Higgsfield · Vitra)",
   "Sound Design",
-  "Motion Graphics (After Effects)",
-  "AI Workflows (Runway · Stable Diffusion)",
+  "Cinematography",
   "Delivery Optimization",
 ];
 

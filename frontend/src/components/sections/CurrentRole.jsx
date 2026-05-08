@@ -14,11 +14,11 @@ export default function CurrentRole() {
               <span className="font-mono-label text-[10px] text-white/55">Currently · Full-Time</span>
             </div>
             <h2 className="font-display font-bold text-white text-3xl sm:text-5xl tracking-tight leading-[1.05]">
-              Senior Creative Strategist <br />
+              Visual Design Senior Analyst <br />
               <span className="text-gradient-primary">@ {PROFILE.currentCompany}</span>
             </h2>
             <p className="text-white/55 max-w-xl mt-5 text-[15px] leading-relaxed">
-              Working in a fast-paced enterprise environment leading content strategy and AI-augmented production for global clients — while taking on selective freelance and consulting opportunities.
+              Operating in a high-performance enterprise environment, delivering visual design solutions and AI-augmented creative production for global clients, including work across regulated industries such as pharma.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-4 max-w-md">
               <div>
@@ -27,7 +27,7 @@ export default function CurrentRole() {
               </div>
               <div>
                 <p className="font-mono-label text-[10px] text-white/40 mb-1">Availability</p>
-                <p className="text-white text-sm">Strategic roles + retainers</p>
+                <p className="text-white text-sm">Open to senior creative roles · Strategic engagements · Retainers</p>
               </div>
             </div>
             <a
@@ -58,11 +58,11 @@ export default function CurrentRole() {
           </div>
           <div className="mt-auto pt-10 border-t border-white/5 grid grid-cols-2 gap-4">
             <div>
-              <p className="font-display text-3xl font-extrabold text-white">8+</p>
+              <p className="font-display text-3xl font-extrabold text-white">10+</p>
               <p className="text-[11px] font-mono-label text-white/40 mt-1">Years</p>
             </div>
             <div>
-              <p className="font-display text-3xl font-extrabold text-white">100+</p>
+              <p className="font-display text-3xl font-extrabold text-white">300+</p>
               <p className="text-[11px] font-mono-label text-white/40 mt-1">Projects</p>
             </div>
           </div>
