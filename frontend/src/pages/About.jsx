@@ -1,139 +1,92 @@
 import React from "react";
-import { PROFILE, EXPERIENCE, TOOLKIT } from "../mock";
-import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import { BIO, CERTIFICATIONS, EDUCATION, LANGUAGES, PROFILE, STATS, TOOLKIT } from "../content/site";
+import Reveal from "../components/Reveal";
+import { useTitle } from "../lib/hooks";
 
 export default function About() {
+  useTitle("About");
+
   return (
-    <main className="relative pt-32 sm:pt-40">
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono-label text-[10px] text-[#9aaeff] mb-5">— The story</p>
-            <h1 className="font-display font-extrabold text-white text-5xl sm:text-7xl lg:text-[88px] tracking-tight leading-[1.0]">
-              Crafting narratives at the intersection of <span className="text-gradient-primary">tech & art</span>.
-            </h1>
-            <p className="text-white/65 mt-8 text-lg leading-relaxed max-w-2xl">
-              Gourav is a multidisciplinary creative professional with {PROFILE.experience} of experience
-              across brand storytelling, video production, editing, motion graphics, performance content,
-              YouTube growth, fintech, edtech, fashion, crypto, lifestyle and digital-first brands. He
-              combines creative instincts with execution discipline and business outcomes.
-            </p>
-          </div>
-          <div className="lg:col-span-5 relative">
-            <div className="aspect-[4/5] rounded-3xl overflow-hidden glass">
-              <img
-                src="/about.jpg"
-                alt="Gourav Sutradhar portrait"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 -left-6 hidden md:block glass-strong rounded-2xl p-6 flex gap-8">
-              <div>
-                <p className="font-display font-extrabold text-3xl text-[#9aaeff]">10+</p>
-                <p className="font-mono-label text-[10px] text-white/45 mt-1">Years</p>
-              </div>
-              <div className="border-l border-white/10 pl-8">
-                <p className="font-display font-extrabold text-3xl text-white">300+</p>
-                <p className="font-mono-label text-[10px] text-white/45 mt-1">Projects</p>
-              </div>
+    <main className="container-x pt-32 md:pt-44">
+      <section className="grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <div className="md:sticky md:top-28">
+            <div className="letterbox aspect-[4/5] bg-ink-2">
+              <img src={PROFILE.portrait} alt={`${PROFILE.name} grading footage in the edit suite`} className="absolute inset-0 h-full w-full object-cover" />
+              <span className="vf" aria-hidden="true" />
             </div>
           </div>
         </div>
-      </section>
 
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 pb-28">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div>
-            <p className="font-mono-label text-[10px] text-[#9aaeff] mb-5">— The Toolkit</p>
-            <h2 className="font-display font-bold text-white text-4xl sm:text-5xl tracking-tight leading-[1.05]">
-              End-to-end production mastery.
-            </h2>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-          {TOOLKIT.map((t, i) => (
-            <div
-              key={t}
-              className="glass rounded-2xl p-6 hover:border-white/15 transition-colors"
-            >
-              <p className="font-mono-label text-[10px] text-white/35 mb-3">0{i + 1}</p>
-              <p className="text-white font-medium">{t}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 glass rounded-3xl p-10 flex flex-col md:flex-row gap-8 items-center overflow-hidden relative">
-          <div className="flex-1 z-10">
-            <span className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 text-[10px] font-mono-label text-[#9aaeff] mb-4">
-              <Sparkles className="w-3 h-3" /> Future-proofed
-            </span>
-            <h3 className="font-display font-bold text-white text-3xl sm:text-4xl tracking-tight">
-              AI-Enhanced Workflows
-            </h3>
-            <p className="text-white/55 mt-4 max-w-2xl leading-relaxed">
-              Generative AI for rapid prototyping, intelligent color grading, automated VFX pipelines.
-              High-speed production without compromising creative integrity.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {["Runway Gen-3", "Stable Diffusion", "Topaz Suite", "Smart Compositing", "Neural Grading"].map((s) => (
-                <span key={s} className="text-[10px] font-mono-label rounded-full border border-white/10 px-3 py-1 text-white/60">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="w-full md:w-1/3 aspect-square rounded-2xl overflow-hidden">
-            <img src={PROFILE.aiAtmosphere} alt="AI workflow visualization" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <p className="font-mono-label text-[10px] text-[#9aaeff] mb-5">— Experience</p>
-            <h2 className="font-display font-bold text-white text-4xl sm:text-5xl tracking-tight leading-[1.05] sticky top-32">
-              Roles & milestones.
-            </h2>
-          </div>
-          <div className="lg:col-span-8 space-y-10">
-            {EXPERIENCE.map((e) => (
-              <div key={e.role} className="border-b border-white/10 pb-10 last:border-0">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
-                  <div>
-                    <h3 className="font-display font-bold text-white text-2xl sm:text-3xl tracking-tight">{e.role}</h3>
-                    <p className="text-[#9aaeff] font-medium text-sm mt-1">{e.company}</p>
-                  </div>
-                  <span className="font-mono-label text-[10px] text-white/40">{e.period}</span>
-                </div>
-                <p className="text-white/55 max-w-3xl leading-relaxed text-[15px]">{e.desc}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {e.tags.map((t) => (
-                    <span key={t} className="text-[10px] font-mono-label rounded-full border border-white/10 px-3 py-1 text-white/60">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
+        <div className="md:col-span-6 md:col-start-7">
+          <p className="eyebrow fade-up">About</p>
+          <h1 className="mt-5 font-serif text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] tracking-tight fade-up" style={{ "--d": "80ms" }}>
+            A decade of framing stories.
+          </h1>
+          <div className="mt-10 space-y-6 fade-up" style={{ "--d": "180ms" }}>
+            {BIO.map((p, i) => (
+              <p key={i} className={i === 0 ? "text-paper text-[19px] leading-relaxed" : "text-dim text-[17px] leading-relaxed"}>
+                {p}
+              </p>
             ))}
           </div>
-        </div>
-      </section>
+          {PROFILE.resumeUrl && (
+            <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block link-u text-paper">
+              Download CV ↓
+            </a>
+          )}
 
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 pb-32">
-        <div className="glass-strong rounded-[36px] p-12 sm:p-16 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(46,91,255,0.15)_0%,_transparent_60%)]" />
-          <h2 className="relative font-display font-extrabold text-white text-4xl sm:text-6xl tracking-tight leading-[1.05]">
-            Ready to bring your next big <span className="text-gradient-primary">vision</span> to life?
-          </h2>
-          <div className="relative mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link to="/#contact" className="bg-white text-black font-bold text-sm px-7 py-4 rounded-full inline-flex items-center gap-2 hover:scale-[1.02] transition-transform">
-              Book a call <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link to="/works" className="glass rounded-full px-7 py-4 text-white font-semibold text-sm hover:bg-white/10 transition-all">
-              View case studies
-            </Link>
-          </div>
+          <dl className="mt-16 grid grid-cols-2 gap-px bg-line border-y border-line">
+            {STATS.map((s, i) => (
+              <Reveal key={s.label} delay={i * 80} className="bg-ink py-7 pr-4 even:pl-8">
+                <dt className="eyebrow">{s.label}</dt>
+                <dd className="mt-2 font-serif text-[48px] leading-none">{s.value}</dd>
+              </Reveal>
+            ))}
+          </dl>
+
+          <Reveal className="mt-16 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-6">
+            <p className="text-dim">Roles, companies and responsibilities, year by year.</p>
+            <Link to="/experience" className="link-u text-paper">View experience →</Link>
+          </Reveal>
+
+          <section className="mt-24">
+            <Reveal><p className="eyebrow mb-8">Toolkit</p></Reveal>
+            <div className="grid gap-10 sm:grid-cols-2">
+              {TOOLKIT.map((t, i) => (
+                <Reveal key={t.group} delay={i * 80}>
+                  <h3 className="font-serif text-[24px] border-b border-line pb-3">{t.group}</h3>
+                  <ul className="mt-4 space-y-1.5 text-dim text-[15px]">
+                    {t.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-24 grid gap-10 sm:grid-cols-2">
+            <Reveal>
+              <p className="eyebrow mb-6">Education</p>
+              <ul className="space-y-5">
+                {EDUCATION.map((e) => (
+                  <li key={e.title}>
+                    <p className="font-mono text-[12px] text-faint">{e.period}</p>
+                    <p className="mt-1 text-paper">{e.title}</p>
+                    <p className="text-dim text-[15px]">{e.place}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="eyebrow mt-12 mb-4">Languages</p>
+              <p className="text-dim">{LANGUAGES.join(" · ")}</p>
+            </Reveal>
+            <Reveal delay={80}>
+              <p className="eyebrow mb-6">Certifications</p>
+              <ul className="space-y-2.5 text-dim text-[15px]">
+                {CERTIFICATIONS.map((c) => <li key={c}>{c}</li>)}
+              </ul>
+            </Reveal>
+          </section>
         </div>
       </section>
     </main>

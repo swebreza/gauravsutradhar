@@ -1,106 +1,86 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, Linkedin, ArrowUpRight } from "lucide-react";
-import { PROFILE } from "../mock";
+import { PROFILE } from "../content/site";
+import Reveal from "./Reveal";
+
+// One size for every contact value so the row lines up
+const VALUE = "link-u text-paper text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug";
+
+const tel = (n) => `tel:${n.replace(/[^\d+]/g, "")}`;
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const [copied, setCopied] = useState(false);
+  const socials = PROFILE.socials.filter((s) => s.href);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
+
   return (
-    <footer className="relative border-t border-white/5 bg-[#050505] mt-24">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-6 space-y-6">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2e5bff] to-[#0a1a55] flex items-center justify-center text-white font-display font-extrabold text-base">
-              {PROFILE.initials}
-            </span>
-            <span className="font-display font-extrabold uppercase tracking-tight text-white text-base">
-              {PROFILE.name}
-            </span>
-          </div>
-          <h3 className="font-display text-3xl sm:text-5xl font-extrabold text-white leading-[1.05] tracking-tight max-w-xl">
-            Have a brief, a brand, or a role?
-          </h3>
-          <p className="text-white/55 max-w-md text-[15px] leading-relaxed">
-            Reach out for full-time opportunities, retainers, ad films, brand storytelling —
-            or just to talk through a problem worth solving.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="glass rounded-full px-5 py-3 text-sm text-white hover:bg-white/10 transition-colors flex items-center gap-2"
-            >
-              <Mail className="w-4 h-4" /> {PROFILE.email}
-            </a>
-            <a
-              href={`tel:${PROFILE.phonePrimary.replace(/\s/g, "")}`}
-              className="glass rounded-full px-5 py-3 text-sm text-white hover:bg-white/10 transition-colors flex items-center gap-2"
-            >
-              <Phone className="w-4 h-4" /> {PROFILE.phonePrimary}
+    <footer id="contact" className="border-t border-line mt-32 md:mt-44 scroll-mt-20">
+      <div className="container-x pt-24 md:pt-32 pb-12">
+        <Reveal>
+          <p className="eyebrow mb-6">Contact · {PROFILE.availability}</p>
+          <h2 className="font-serif text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] tracking-tight max-w-4xl">
+            Have a story to tell? <span className="italic text-dim">Let’s frame it.</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={120} className="mt-14 md:mt-20 grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <div className="mb-3 flex items-baseline gap-4">
+              <p className="eyebrow">Email</p>
+              <button type="button" onClick={copyEmail} className="eyebrow text-faint/80 hover:text-paper transition-colors" aria-live="polite">
+                {copied ? "Copied ✓" : "Copy"}
+              </button>
+            </div>
+            <a href={`mailto:${PROFILE.email}`} className={`${VALUE} break-all`}>
+              {PROFILE.email}
             </a>
           </div>
-        </div>
 
-        <div className="lg:col-span-3">
-          <p className="font-mono-label text-[10px] text-white/40 mb-5">Navigate</p>
-          <ul className="space-y-3 text-[15px]">
-            <FooterLink to="/works" label="Selected Work" />
-            <FooterLink to="/services" label="Services & Pricing" />
-            <FooterLink to="/about" label="About" />
-            <FooterLink to="/#contact" label="Contact" />
-          </ul>
-        </div>
+          <div className="md:col-span-3">
+            <p className="eyebrow mb-3">Phone</p>
+            <ul className="space-y-1">
+              {[PROFILE.phone, PROFILE.phoneAlt].filter(Boolean).map((n) => (
+                <li key={n}><a href={tel(n)} className={VALUE}>{n}</a></li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="lg:col-span-3">
-          <p className="font-mono-label text-[10px] text-white/40 mb-5">Elsewhere</p>
-          <ul className="space-y-3 text-[15px]">
-            <FooterExternal href={PROFILE.linkedin} label="LinkedIn" />
-            <FooterExternal href="#" label="Vimeo" />
-            <FooterExternal href="#" label="Instagram" />
-            <FooterExternal href="#" label="YouTube" />
-          </ul>
-        </div>
-      </div>
+          {socials.length > 0 && (
+            <div className="md:col-span-3">
+              <p className="eyebrow mb-3">Elsewhere</p>
+              <ul className="space-y-1">
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={VALUE}>
+                      {s.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Reveal>
 
-      <div className="border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-label text-white/40">
-          <p>© {year} Gourav Sutradhar · All rights reserved</p>
-          <p className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Available for select roles & retainers
-          </p>
+        <div className="mt-24 md:mt-32 pt-8 border-t border-line flex flex-col sm:flex-row gap-4 justify-between text-[13px] text-faint">
+          <p>© {new Date().getFullYear()} {PROFILE.name}</p>
           <p>{PROFILE.location}</p>
+          <nav className="flex gap-6">
+            <Link to="/library" className="link-u hover:text-paper">Library</Link>
+            <Link to="/experience" className="link-u hover:text-paper">Experience</Link>
+            <Link to="/about" className="link-u hover:text-paper">About</Link>
+            <a href="#top" className="link-u hover:text-paper">Back to top ↑</a>
+          </nav>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterLink({ to, label }) {
-  return (
-    <li>
-      <Link
-        to={to}
-        className="text-white/70 hover:text-white inline-flex items-center gap-1.5 group transition-colors"
-      >
-        {label}
-        <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-      </Link>
-    </li>
-  );
-}
-
-function FooterExternal({ href, label }) {
-  return (
-    <li>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-white/70 hover:text-white inline-flex items-center gap-1.5 group transition-colors"
-      >
-        {label}
-        <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-      </a>
-    </li>
   );
 }
