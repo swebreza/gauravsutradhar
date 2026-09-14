@@ -2,20 +2,18 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { PROFILE, DISCIPLINES, CLIENTS } from "../content/site";
 import { EXPERIENCE, companySpan, formatMonth } from "../content/experience";
-import { LIBRARY, getFeatured } from "../content/library";
 import Reveal from "../components/Reveal";
-import MediaFrame from "../components/MediaFrame";
 import VideoPlayer from "../components/VideoPlayer";
 import Hero from "../components/Hero";
 import Collaborations from "../components/Collaborations";
 import Stills from "../components/Stills";
+import WorkStage from "../components/WorkStage";
 import { useTitle } from "../lib/hooks";
 
 const year = (ym) => formatMonth(ym).split(" ")[1];
 
 export default function Home() {
   useTitle();
-  const featured = getFeatured();
 
   return (
     <main>
@@ -30,37 +28,7 @@ export default function Home() {
         </section>
       )}
 
-      {featured.length > 0 && (
-        <section className="container-x mt-28 md:mt-40">
-          <SectionHead
-            label={`Selected work · ${String(featured.length).padStart(2, "0")}`}
-            title="Frames I’m proud of."
-            action={<Link to="/library" className="link-u text-dim hover:text-paper text-[15px]">Full library ({LIBRARY.length}) →</Link>}
-          />
-          <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-            {featured.map((item, i) => (
-              <Link
-                key={item.slug}
-                to={`/library?watch=${item.slug}`}
-                className={`group block ${i % 2 === 1 ? "md:mt-24" : ""}`}
-                data-cursor={item.type === "video" ? "Play" : "View"}
-                data-cursor-media
-              >
-                <Reveal variant="frame">
-                  <MediaFrame item={item} />
-                </Reveal>
-                <Reveal delay={120} className="mt-5 flex items-baseline justify-between gap-6">
-                  <div>
-                    <h3 className="font-serif text-[clamp(1.75rem,2.8vw,2.5rem)] leading-tight transition-colors duration-500 group-hover:text-amber">{item.title}</h3>
-                    <p className="mt-1 text-dim">{[item.client, item.category].filter(Boolean).join(" · ")}</p>
-                  </div>
-                  <span className="font-mono text-[12px] text-faint shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                </Reveal>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      <WorkStage />
 
       <Stills />
 

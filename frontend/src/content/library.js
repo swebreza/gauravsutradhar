@@ -43,7 +43,7 @@ const SHOWCASES = [
       { title: "Stranger Things Season 5 · VFX Breakdown", client: "Accenture", youtube: "zAyxknn3gsc", featured: true },
       { title: "Avatar: The Last Airbender Season 2 · VFX Breakdown", client: "Accenture", youtube: "3v2d2QnVJ20", featured: true },
       { title: "Empowering Film Creatives with Digital Twins", client: "Accenture · Walt Disney Studios", youtube: "Uys_ofb75iU", featured: true },
-      { title: "Accenture Song at Cannes Lions 2026", client: "Accenture Song", youtube: "pTJQGdQ-xuk" },
+      { title: "Accenture Song at Cannes Lions 2026", client: "Accenture Song", youtube: "pTJQGdQ-xuk", featured: true },
       { title: "Brand Evolution 2026", client: "Accenture", youtube: "9sf2oWTum3Y" },
       { title: "Accenture at Dreamforce 2026", client: "Accenture", youtube: "OGRx7Ze8yEQ" },
     ],
@@ -56,7 +56,7 @@ const SHOWCASES = [
       { title: "How to Rizzle? · Tutorial for Creators", client: "Rizzle · Movate", youtube: "1G5r7m_TNC8", featured: true },
       { title: "Rizzle: Video Podcasts for 10x Growth", client: "Rizzle · Movate", youtube: "GA-VUPjVltA" },
       { title: "Rizzle Launches on Product Hunt", client: "Rizzle · Movate", youtube: "eaXnflansdU" },
-      { title: "Introducing Movate Athena", client: "Movate", youtube: "sPvaTDOy4K8" },
+      { title: "Introducing Movate Athena", client: "Movate", youtube: "sPvaTDOy4K8", featured: true },
       { title: "Movate AI: Unlock the Full Potential of AI", client: "Movate", youtube: "MocWrGeyAxA" },
       { title: "2024 Year-End Highlights", client: "Movate", youtube: "b4GEbIlty-I" },
     ],
@@ -75,7 +75,7 @@ const VIDEOS = [
   { title: "Foosball", drive: "1_2hkG0y3L2MWZ00DqwBKTY1lJ_wj57YV", category: "Fashion & Brand Reels", format: "vertical" },
 
   // Ads & promos
-  { title: "Cosmos", client: "Cosmos", drive: "1bgbkGwTINxKGDwfHVVxgKnX9Z_4V2dgg", category: "Ads & Promos" },
+  { title: "Cosmos", client: "Cosmos", drive: "1bgbkGwTINxKGDwfHVVxgKnX9Z_4V2dgg", category: "Ads & Promos", featured: true },
   { title: "Pizza Hut Promo", client: "Pizza Hut", drive: "1KksGJ9GoSE7VUws2fmVXxO6vR4qNcb3Z", category: "Ads & Promos" },
   { title: "GMAT Plans Ad", client: "Target Test Prep", drive: "1-q5VDhPjU3YQ6evS2JkaD_uaugO7ahQO", category: "Ads & Promos" },
   { title: "Ad Film", client: "Supahub", drive: "1reMPgNBRFGgQWCjoIWORm2uF4WnkoIm5", category: "Ads & Promos" },
@@ -89,7 +89,7 @@ const VIDEOS = [
   { title: "Wedding Invitation", drive: "1kthVEzJWZfSFi8mkTP9ctXzlI8snw-zo", category: "Motion Design", format: "portrait" },
 
   // Explainers & animation
-  { title: "Bot Manager", client: "Radware", drive: "1_FdYS_xeyU-Qye80beYa9LG6G_ufwDyl", category: "Explainers & Animation" },
+  { title: "Bot Manager", client: "Radware", drive: "1_FdYS_xeyU-Qye80beYa9LG6G_ufwDyl", category: "Explainers & Animation", featured: true },
   { title: "The Evolution of Money", client: "House of Web3", drive: "1VR0ryQbmJ0oLFf39mCcJXdXfxy23oJ6f", category: "Explainers & Animation", format: "vertical" },
   { title: "Programmer Imposter Syndrome", drive: "1pYhSa4BTUG7pj1xlPQV-QokJrLcyslPy", category: "Explainers & Animation", format: "vertical" },
   { title: "Software Engineer Skills", drive: "1BGZwABDCaV6ghJPsHewoHso8JwrHxqmW", category: "Explainers & Animation", format: "vertical" },
