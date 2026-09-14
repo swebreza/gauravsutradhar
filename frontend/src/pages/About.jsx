@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BIO, CERTIFICATIONS, EDUCATION, LANGUAGES, PROFILE, TOOLKIT } from "../content/site";
+import { BIO, CERTIFICATIONS, CLIENT_GROUPS, COLLABORATIONS, EDUCATION, LANGUAGES, PROFILE, TOOLKIT } from "../content/site";
 import GlobalReach from "../components/GlobalReach";
 import Reveal from "../components/Reveal";
 import { useTitle } from "../lib/hooks";
@@ -44,6 +44,42 @@ export default function About() {
             <p className="text-dim">Roles, companies and responsibilities, year by year.</p>
             <Link to="/experience" className="link-u text-paper">View experience →</Link>
           </Reveal>
+
+          <section className="mt-24" aria-labelledby="worked-with">
+            <Reveal>
+              <p id="worked-with" className="eyebrow mb-3">Worked with</p>
+              <p className="text-dim leading-relaxed max-w-lg">Brands, institutions and creators across India and around the world — each project shaped to its own brief.</p>
+            </Reveal>
+            <div className="mt-10 divide-y divide-line border-y border-line">
+              {CLIENT_GROUPS.map((g, i) => (
+                <Reveal key={g.group} delay={i * 80} className="grid gap-3 py-6 sm:grid-cols-12 sm:gap-6">
+                  <p className="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.14em] text-faint pt-1.5">{g.group}</p>
+                  <ul className="sm:col-span-8 flex flex-wrap gap-x-2 gap-y-1 font-serif text-[21px] leading-snug text-paper/90">
+                    {g.items.map((name, j) => (
+                      <li key={name} className="whitespace-nowrap">
+                        {name}
+                        {j < g.items.length - 1 && <span className="ml-2 text-faint" aria-hidden="true">·</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ))}
+              <Reveal delay={CLIENT_GROUPS.length * 80} className="grid gap-3 py-6 sm:grid-cols-12 sm:gap-6">
+                <p className="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.14em] text-amber/90 pt-1.5">Creators & educators</p>
+                <div className="sm:col-span-8">
+                  <ul className="flex flex-wrap gap-x-2 gap-y-1 font-serif text-[21px] leading-snug text-paper/90">
+                    {COLLABORATIONS.names.map((name, j) => (
+                      <li key={name} className="whitespace-nowrap">
+                        {name}
+                        {j < COLLABORATIONS.names.length - 1 && <span className="ml-2 text-faint" aria-hidden="true">·</span>}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-[14px] text-dim">…and many more YouTube creators, filmed and edited to each channel’s style.</p>
+                </div>
+              </Reveal>
+            </div>
+          </section>
 
           <section className="mt-24">
             <Reveal><p className="eyebrow mb-8">Toolkit</p></Reveal>

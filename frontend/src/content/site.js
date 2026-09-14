@@ -36,7 +36,8 @@ export const PROFILE = {
 
 export const BIO = [
   "I'm a cinematographer, editor and motion designer with over ten years in video production, motion graphics and brand content. I'm at home on set with cine cameras, lighting, green screen and multi-cam setups — and just as much in the edit suite, cutting, grading and animating the finished piece.",
-  "Today I'm a Visual Design Senior Analyst at Accenture in Mumbai, finishing and localising campaigns for a global client across 15–20 countries and 15–20+ languages, from EMEA to LATAM and APAC. Before that I led LATAM video operations at Movate, grew from media executive to associate manager at iNeuron (Physics Wallah), and freelanced for brands like Bewakoof, Manyavar, Tradejini, Radware and Log9 Materials.",
+  "Today I'm a Visual Design Senior Analyst at Accenture in Mumbai, finishing and localising campaigns for a global client across 15–20 countries and 15–20+ languages, from EMEA to LATAM and APAC. Before that I led LATAM video operations at Movate and grew from media executive to associate manager at iNeuron (Physics Wallah).",
+  "Along the way I've shot, cut and designed for brands from Pizza Hut and Radware to IIT Dhanbad and House of Web3, and worked behind the camera with YouTube creators and educators like Hitesh Choudhary, Navin Reddy, Krish Naik and Raj Shamani — every project shaped to its brief and its audience, wherever in the world that is.",
 ];
 
 export const STATS = [
@@ -124,25 +125,23 @@ export const CERTIFICATIONS = [
 // Languages spoken
 export const LANGUAGES = ["English", "Hindi", "Bengali"];
 
-// Brands and teams from your resume first; the last four came from the old site — keep only if accurate.
-export const CLIENTS = [
-  "Accenture",
-  "Movate",
-  "Physics Wallah",
-  "iNeuron",
-  "Bewakoof",
-  "Manyavar",
-  "Pizza Hut",
-  "Tradejini",
-  "Radware",
-  "Log9 Materials",
-  "Raising Superstars",
-  "Cosmos",
-  "Dice Academy",
-  "Target Test Prep",
-  "Dekho Andaman",
-  "Red Wolf",
+// Brands and institutions, grouped by sector (About page) and listed together on the home page
+export const CLIENT_GROUPS = [
+  {
+    group: "Enterprise & technology",
+    items: ["Accenture", "Movate", "Radware", "Tradejini", "Cosmos", "Posspole", "Log9 Materials", "House of Web3", "Cueball Creatives"],
+  },
+  {
+    group: "Education",
+    items: ["Physics Wallah", "iNeuron", "IIT Dhanbad", "Target Test Prep", "Raising Superstars"],
+  },
+  {
+    group: "Consumer & lifestyle",
+    items: ["Pizza Hut", "Bewakoof", "Manyavar", "Astrotalk", "Dekho Andaman", "Potopedia", "Tees Hunt", "Black Smoke"],
+  },
 ];
+
+export const CLIENTS = CLIENT_GROUPS.flatMap((g) => g.items);
 
 // Creators and educators you've worked with, shown on the home page
 export const COLLABORATIONS = {
@@ -162,10 +161,13 @@ export const COLLABORATIONS = {
     "Navin Reddy",
     "Krish Naik",
     "Raj Shamani",
-    "My Sir G",
     "Mukesh Otwani",
-    "5 Minutes Engineering",
     "Sudhanshu",
+    "Mahatma Technical",
+    "My Sir G",
+    "5 Minutes Engineering",
+    "Adarsh Patel",
+    "Priya Bhatia",
   ],
 };
 
