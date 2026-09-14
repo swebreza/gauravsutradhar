@@ -88,13 +88,21 @@ export const DISCIPLINES = [
 export const TOOLKIT = [
   {
     group: "Camera & Lighting",
-    items: ["Sony FX3 · FX9 · ZV-E1", "Canon R5 · R6", "Studio & cine lighting", "Green screen & multi-cam", "On-set direction"],
+    items: ["Sony FX3 · FX9 · ZV-E1", "Canon R5 · R6", "Studio & cine lighting", "Green screen & multi-cam", "On-set direction", "Live · OBS · Camtasia"],
   },
-  { group: "Edit, Color & Sound", items: ["DaVinci Resolve", "Premiere Pro", "Final Cut Pro", "Colour correction", "Audio mixing"] },
-  { group: "Motion & Design", items: ["After Effects", "Apple Motion", "Photoshop", "Illustrator", "InDesign", "Lightroom", "Figma"] },
+  { group: "Edit, Color & Sound", items: ["DaVinci Resolve", "Premiere Pro", "Final Cut Pro", "Colour correction", "Audio mixing", "Localisation & subtitle QC"] },
+  { group: "Motion & Design", items: ["After Effects", "Apple Motion", "Photoshop", "Illustrator", "InDesign", "Lightroom", "Figma", "Print & D-OOH specs"] },
   {
-    group: "AI, Live & Delivery",
-    items: ["AI-assisted editing & automation", "Runway · Stable Diffusion · Firefly", "OBS · Camtasia", "Localisation & subtitle QC", "Print & D-OOH specs"],
+    group: "AI Toolkit",
+    // `label` names what each set of tools is used for
+    items: [
+      { label: "Ideas & scripts", tools: "Claude · ChatGPT" },
+      { label: "Video", tools: "Kling · Hailuo · Higgsfield · Vitra · Runway" },
+      { label: "Images", tools: "Leonardo · Stable Diffusion · Firefly" },
+      { label: "Voice", tools: "ElevenLabs" },
+      { label: "Editing", tools: "AI-assisted editing & automation" },
+    ],
+    note: "…and whichever tools the project needs.",
   },
 ];
 

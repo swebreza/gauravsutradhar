@@ -51,9 +51,19 @@ export default function About() {
               {TOOLKIT.map((t, i) => (
                 <Reveal key={t.group} delay={i * 80}>
                   <h3 className="font-serif text-[24px] border-b border-line pb-3">{t.group}</h3>
-                  <ul className="mt-4 space-y-1.5 text-dim text-[15px]">
-                    {t.items.map((item) => <li key={item}>{item}</li>)}
+                  <ul className={`mt-4 text-dim text-[15px] ${t.items.some((i) => typeof i !== "string") ? "space-y-2.5" : "space-y-1.5"}`}>
+                    {t.items.map((item) =>
+                      typeof item === "string" ? (
+                        <li key={item}>{item}</li>
+                      ) : (
+                        <li key={item.label} className="leading-snug">
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-faint">{item.label}</span>
+                          <span className="text-paper/85">{item.tools}</span>
+                        </li>
+                      )
+                    )}
                   </ul>
+                  {t.note && <p className="mt-3 font-serif italic text-[16px] text-dim">{t.note}</p>}
                 </Reveal>
               ))}
             </div>
