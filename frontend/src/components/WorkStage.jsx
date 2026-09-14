@@ -98,7 +98,7 @@ function Stage({ items }) {
       return p * (count - 1);
     };
 
-    const cardWidth = () => Math.min(640, Math.max(340, width * 0.42));
+    const cardWidth = () => Math.min(640, Math.max(340, width * 0.42), height * 0.7);
 
     const layout = () => {
       const cw = cardWidth();
@@ -192,7 +192,7 @@ function Stage({ items }) {
                 key={item.slug}
                 ref={(el) => (cardRefs.current[i] = el)}
                 type="button"
-                className="work-card"
+                className={`work-card ${i === active ? "is-active" : ""}`}
                 onClick={() => (i === active ? navigate(`/library?watch=${item.slug}`) : scrollToIndex(i))}
                 data-cursor={i === active ? (item.type === "video" ? "Play" : "View") : "Go"}
                 data-cursor-media
@@ -203,6 +203,10 @@ function Stage({ items }) {
                 <span className="work-card-face">
                   {item.cover && <img src={item.cover} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
                   <span className="work-card-shade" />
+                  <span className="work-play" aria-hidden="true">
+                    <svg width="10" height="12" viewBox="0 0 14 16" fill="currentColor"><path d="M0 0l14 8-14 8z" /></svg>
+                    {item.type === "video" ? "Play" : "View"}
+                  </span>
                 </span>
               </button>
             ))}
@@ -223,8 +227,8 @@ function Stage({ items }) {
             </p>
           </div>
 
-          <div className="flex items-end justify-between gap-8">
-            <nav className="pointer-events-auto hidden lg:block" aria-label="Work categories">
+          <div className="relative flex min-h-[3.5rem] items-end justify-between gap-8">
+            <nav className="pointer-events-auto hidden lg:block [@media(max-height:760px)]:!hidden" aria-label="Work categories">
               <p className="eyebrow mb-4">What are you looking for?</p>
               <ul className="space-y-1.5 text-[14px]">
                 {categories.map((c) => {
@@ -242,12 +246,12 @@ function Stage({ items }) {
               </ul>
             </nav>
 
-            <div className="pointer-events-auto text-center mx-auto lg:mx-0 max-w-xl" aria-live="polite">
+            <div className="pointer-events-auto absolute bottom-0 left-1/2 w-full max-w-xl -translate-x-1/2 text-center" aria-live="polite">
               <p className="font-serif text-[clamp(1.25rem,1.8vw,1.6rem)] leading-tight [text-wrap:balance]">{current.title}</p>
               <p className="mt-1 text-[14px] text-dim">{meta(current)}</p>
             </div>
 
-            <div className="pointer-events-auto hidden lg:flex flex-col items-end gap-3 text-[14px]">
+            <div className="pointer-events-auto ml-auto hidden lg:flex flex-col items-end gap-3 text-[14px]">
               <div className="h-px w-40 bg-line overflow-hidden">
                 <div className="h-full bg-amber transition-[width] duration-500" style={{ width: `${((active + 1) / count) * 100}%` }} />
               </div>
