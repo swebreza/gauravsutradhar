@@ -39,8 +39,17 @@ export default function Reveal({ as: Tag = "div", variant = "up", delay = 0, cla
   }, []);
 
   const variantClass = variant === "frame" ? "reveal-frame" : "reveal";
+  // While a frame is still wiping open, clicks land on this wrapper instead of the
+  // clipped content; pass them on to the link or button inside.
+  const forwardClick =
+    variant === "frame"
+      ? (e) => {
+          if (e.target !== e.currentTarget) return;
+          e.currentTarget.querySelector("a, button")?.click();
+        }
+      : undefined;
   return (
-    <Tag ref={ref} className={`${variantClass} ${className}`} style={{ "--d": `${delay}ms`, ...style }} {...rest}>
+    <Tag ref={ref} className={`${variantClass} ${className}`} style={{ "--d": `${delay}ms`, ...style }} onClick={forwardClick} {...rest}>
       {children}
     </Tag>
   );

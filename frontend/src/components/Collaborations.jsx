@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { COLLABORATIONS } from "../content/site";
 import Reveal from "./Reveal";
 import Drift from "./Drift";
+import Viewer from "./Viewer";
 
 /*
  * A collage of photos with creators: the lead photo on the left, the rest as
@@ -19,9 +20,16 @@ const PRINT_SLOTS = [
 
 export default function Collaborations() {
   const { photos, names } = COLLABORATIONS;
-  if (!photos.length) return null;
+  const [open, setOpen] = useState(-1);
   const lead = photos.find((p) => p.lead) || photos[0];
   const prints = photos.filter((p) => p !== lead).slice(0, PRINT_SLOTS.length);
+  const viewerItems = useMemo(
+    () => [lead, ...prints].filter(Boolean).map((p) => ({ slug: `collab-${p.src}`, title: p.caption, category: "Collaborations", type: "graphic", cover: p.src })),
+    // COLLABORATIONS is static content
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+  if (!photos.length) return null;
 
   return (
     <section className="mt-32 md:mt-48 overflow-hidden">
@@ -37,10 +45,17 @@ export default function Collaborations() {
           <figure className="md:col-span-7">
             <Drift speed={0.03}>
               <Reveal variant="frame">
-                <div className="media-zoom group relative aspect-[4/3] overflow-hidden bg-ink-2" data-cursor-media>
+                <button
+                  type="button"
+                  onClick={() => setOpen(0)}
+                  className="media-zoom group relative block w-full aspect-[4/3] overflow-hidden bg-ink-2"
+                  data-cursor="View"
+                  data-cursor-media
+                  aria-label={`Open photo: ${lead.caption}`}
+                >
                   <img src={lead.src} alt={lead.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: lead.position || "50% 50%" }} />
                   <span className="vf" aria-hidden="true" />
-                </div>
+                </button>
               </Reveal>
             </Drift>
             <Reveal as="figcaption" delay={100} className="mt-4 max-w-xl text-[14px] leading-relaxed text-dim">
@@ -55,12 +70,20 @@ export default function Collaborations() {
                 return (
                   <Drift key={p.src} speed={slot.speed} className="absolute" style={{ left: `${slot.left}%`, top: `${slot.top}%`, width: `${slot.width}%`, zIndex: 10 + i }}>
                     <Reveal delay={150 + i * 120}>
-                      <figure className="collage-print bg-ink-3 p-2 pb-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]" style={{ "--rot": `${slot.rotate}deg` }} data-cursor-media>
+                      <button
+                        type="button"
+                        onClick={() => setOpen(i + 1)}
+                        className="collage-print block w-full text-left bg-ink-3 p-2 pb-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]"
+                        style={{ "--rot": `${slot.rotate}deg` }}
+                        data-cursor="View"
+                        data-cursor-media
+                        aria-label={`Open photo: ${p.caption}`}
+                      >
                         <div className="relative aspect-[3/4] overflow-hidden bg-ink-2">
                           <img src={p.src} alt={p.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: p.position || "50% 40%" }} />
                         </div>
-                        <figcaption className="mt-2.5 px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-dim">{p.caption}</figcaption>
-                      </figure>
+                        <span className="mt-2.5 block px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-dim">{p.caption}</span>
+                      </button>
                     </Reveal>
                   </Drift>
                 );
@@ -89,6 +112,7 @@ export default function Collaborations() {
           </div>
         </Reveal>
       )}
+      {open >= 0 && <Viewer items={viewerItems} index={open} onClose={() => setOpen(-1)} onChange={setOpen} />}
     </section>
   );
 }
