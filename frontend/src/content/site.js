@@ -28,6 +28,11 @@ export const PROFILE = {
   // YouTube, Vimeo, Google Drive or .mp4 link. The showreel section is hidden when empty.
   showreel: "",
 
+  // Contact form: messages are emailed to you by FormSubmit (formsubmit.co).
+  // The first submission sends a one-time activation email to this address.
+  contactFormEndpoint: "https://formsubmit.co/ajax/gauravsutradhar70@gmail.com",
+  footerImage: "/images/stills/still-7545.jpg",
+
   heroImage: "/images/hero.jpg",
   portrait: "/images/portrait.jpg",
 };
