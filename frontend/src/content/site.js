@@ -159,16 +159,16 @@ export const COLLABORATIONS = {
   ],
 };
 
-// Set stills for the "Behind the lens" gallery on the home page
+// Set stills. `collage: 1–5` places a frame in the home page collage (1 is the largest); all open in the viewer
 export const STILLS = [
-    { src: "/images/stills/still-7489.jpg", frame: "7489", w: 1600, h: 1066, alt: "At the desk with lenses, planning the next shot" },
-    { src: "/images/stills/still-7535.jpg", frame: "7535", w: 1066, h: 1600, alt: "Rigging a camera in a wide studio space" },
-    { src: "/images/stills/still-7506.jpg", frame: "7506", w: 1066, h: 1600, alt: "Over the shoulder, camera on a gimbal" },
-    { src: "/images/stills/still-7538.jpg", frame: "7538", w: 1066, h: 1600, alt: "Checking the camera before a take" },
+    { src: "/images/stills/still-7489.jpg", frame: "7489", w: 1600, h: 1066, alt: "At the desk with lenses, planning the next shot", collage: 1 },
+    { src: "/images/stills/still-7535.jpg", frame: "7535", w: 1066, h: 1600, alt: "Rigging a camera in a wide studio space", collage: 2 },
+    { src: "/images/stills/still-7506.jpg", frame: "7506", w: 1066, h: 1600, alt: "Over the shoulder, camera on a gimbal", collage: 5 },
+    { src: "/images/stills/still-7538.jpg", frame: "7538", w: 1066, h: 1600, alt: "Checking the camera before a take", collage: 3 },
     { src: "/images/stills/still-7545.jpg", frame: "7545", w: 1066, h: 1600, alt: "Framing a shot handheld" },
     { src: "/images/stills/still-7485.jpg", frame: "7485", w: 1600, h: 1066, alt: "Behind the monitor at the edit desk" },
     { src: "/images/stills/still-7539.jpg", frame: "7539", w: 1066, h: 1600, alt: "Balancing the gimbal on the desk" },
-    { src: "/images/stills/still-7563.jpg", frame: "7563", w: 1066, h: 1600, alt: "Adjusting the camera on its gimbal" },
+    { src: "/images/stills/still-7563.jpg", frame: "7563", w: 1066, h: 1600, alt: "Adjusting the camera on its gimbal", collage: 4 },
     { src: "/images/stills/still-7546.jpg", frame: "7546", w: 1066, h: 1600, alt: "Setting up the gimbal in a wide frame" },
     { src: "/images/stills/still-7554a.jpg", frame: "7554", w: 1066, h: 1600, alt: "Seated with the camera between takes" },
     { src: "/images/stills/still-7562.jpg", frame: "7562", w: 1066, h: 1600, alt: "Close on the camera and gimbal" },
