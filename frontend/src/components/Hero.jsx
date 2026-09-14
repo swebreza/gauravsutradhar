@@ -64,7 +64,7 @@ export default function Hero() {
     <section className="pt-16 md:pt-20">
       <div
         ref={monitorRef}
-        className="letterbox relative h-[clamp(260px,62vw,440px)] md:h-[clamp(360px,calc(100svh-470px),600px)] bg-ink-2"
+        className="letterbox relative h-[clamp(300px,72vw,480px)] md:h-[clamp(440px,calc(100svh-380px),700px)] bg-ink-2 [--hud-bottom:56px] md:[--hud-bottom:112px]"
         data-cursor-media
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
@@ -77,7 +77,8 @@ export default function Hero() {
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(15,14,13,0.6)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-ink via-ink/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-ink/60 [mask-image:linear-gradient(to_top,black,transparent)]" />
 
         {/* Always-on monitor chrome */}
         <div className="hud absolute inset-0 z-[1] p-4 md:p-7">
@@ -96,8 +97,8 @@ export default function Hero() {
         <ArtView active={mode === 3} />
       </div>
 
-      {/* Craft selector with progress */}
-      <div className="container-x">
+      {/* Craft selector with progress, overlapping the faded bottom of the monitor */}
+      <div className="container-x relative z-10 -mt-14 md:-mt-28">
         <div className="grid grid-cols-4 gap-3 md:gap-6" role="tablist" aria-label="What I do">
           {MODES.map((m, i) => (
             <button
@@ -108,7 +109,7 @@ export default function Hero() {
               onClick={() => select(i)}
               onMouseEnter={() => setHovering(true)}
               onMouseLeave={() => setHovering(false)}
-              className="group pt-4 md:pt-5 text-left"
+              className="group flex flex-col items-stretch justify-start self-start pt-4 md:pt-5 text-left"
             >
               <span className="relative block h-px w-full bg-line overflow-hidden">
                 {mode === i && (
@@ -163,14 +164,14 @@ export default function Hero() {
 }
 
 function View({ active, children, className = "" }) {
-  return <div className={`hero-view hud absolute inset-0 z-[1] ${active ? "is-active" : ""} ${className}`}>{children}</div>;
+  return <div className={`hero-view hud absolute inset-x-0 top-0 bottom-[var(--hud-bottom)] z-[1] ${active ? "is-active" : ""} ${className}`}>{children}</div>;
 }
 
 /* 01 — Camera: thirds grid, autofocus on the subject, exposure readout, audio meters */
 function CameraView({ active }) {
   return (
     <View active={active}>
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
         <span className="absolute inset-y-0 left-1/3 w-px bg-paper/15" />
         <span className="absolute inset-y-0 left-2/3 w-px bg-paper/15" />
         <span className="absolute inset-x-0 top-1/3 h-px bg-paper/15" />
@@ -242,8 +243,11 @@ function AIView({ active }) {
   return (
     <View active={active}>
       <div className="hero-dots absolute inset-0" />
-      <div className="hero-scan absolute inset-0">
-        <span className="absolute inset-x-0 bottom-0 h-px bg-amber/80 shadow-[0_0_24px_4px_rgba(227,164,98,0.35)]" />
+      {/* Scan line fades out before the blend so it never reads as a seam */}
+      <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent_92%)]">
+        <div className="hero-scan absolute inset-0">
+          <span className="absolute inset-x-0 bottom-0 h-px bg-amber/80 shadow-[0_0_24px_4px_rgba(227,164,98,0.35)]" />
+        </div>
       </div>
       <p className="absolute right-4 top-12 md:right-7 md:top-16 hidden sm:block text-right text-[10px] leading-relaxed text-paper/70">
         MODEL · VIDEO-GEN<br />SEED 1142 · STEPS 30 · CFG 6.5
@@ -263,7 +267,7 @@ function AIView({ active }) {
 function ArtView({ active }) {
   return (
     <View active={active}>
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
         <span className="absolute inset-y-0 left-[38.2%] w-px bg-amber/30" />
         <span className="absolute inset-y-0 left-[61.8%] w-px bg-amber/30" />
         <span className="absolute inset-x-0 top-[38.2%] h-px bg-amber/30" />
