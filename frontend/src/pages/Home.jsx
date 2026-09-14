@@ -30,9 +30,9 @@ export default function Home() {
 
       <WorkStage />
 
-      <Stills />
-
       <Collaborations />
+
+      <Stills />
 
       <section className="container-x mt-32 md:mt-48">
         <SectionHead
