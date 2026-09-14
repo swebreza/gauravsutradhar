@@ -166,6 +166,16 @@
 .hero-swatch { opacity: 0; transform: translateX(10px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: var(--d, 0ms); }
 .hero-view.is-active .hero-swatch { opacity: 1; transform: none; }
 
+/* Collaborations collage: tilted prints that straighten on hover */
+.collage-print { transform: rotate(var(--rot, 0deg)); transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease); }
+.collage-print:hover { transform: rotate(0deg) translateY(-6px) scale(1.02); }
+
+/* Slow names ticker */
+.ticker { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker-track { display: flex; width: max-content; animation: ticker 45s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
 /* Experience overview bars draw in once revealed */
 .timeline-fill { transform: scaleX(0); transform-origin: left; transition: transform 1.4s var(--ease); transition-delay: var(--d, 0ms); }
 .is-in .timeline-fill { transform: scaleX(1); }
@@ -227,6 +237,8 @@
   .page-in, .fade-up, .rec-blink, .hero-drift { animation: none; }
   .mask-line > span { animation: none; transform: none; }
   .timeline-fill { transition: none; transform: none; }
+  .ticker-track { animation: none; }
+  .collage-print { transition: none; }
   .hero-progress, .hero-meter, .hero-playhead, .hero-scan, .hero-caret { animation: none; }
   .hero-progress { transform: scaleX(1); }
   .hero-focus, .hero-swatch { transition: none; }

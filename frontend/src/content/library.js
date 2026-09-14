@@ -85,6 +85,9 @@ const VIDEOS = [
   { title: "Phone App Promo", drive: "1ynoKINbAxQ4jnBfYRH-_Uo4d6FFcCy-7", category: "Ads & Promos" },
   { title: "NEO Hackathon 5", client: "iNeuron", drive: "116Jau7czZViOzIgRuYbG0KBgzI5YO6MH", category: "Ads & Promos" },
 
+  // Motion design
+  { title: "Wedding Invitation", drive: "1kthVEzJWZfSFi8mkTP9ctXzlI8snw-zo", category: "Motion Design", format: "portrait" },
+
   // Explainers & animation
   { title: "Bot Manager", client: "Radware", drive: "1_FdYS_xeyU-Qye80beYa9LG6G_ufwDyl", category: "Explainers & Animation" },
   { title: "The Evolution of Money", client: "House of Web3", drive: "1VR0ryQbmJ0oLFf39mCcJXdXfxy23oJ6f", category: "Explainers & Animation", format: "vertical" },

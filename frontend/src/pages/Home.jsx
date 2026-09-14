@@ -7,6 +7,8 @@ import Reveal from "../components/Reveal";
 import MediaFrame from "../components/MediaFrame";
 import VideoPlayer from "../components/VideoPlayer";
 import Hero from "../components/Hero";
+import Collaborations from "../components/Collaborations";
+import Stills from "../components/Stills";
 import { useTitle } from "../lib/hooks";
 
 const year = (ym) => formatMonth(ym).split(" ")[1];
@@ -59,6 +61,10 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <Stills />
+
+      <Collaborations />
 
       <section className="container-x mt-32 md:mt-48">
         <SectionHead

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BIO, CERTIFICATIONS, EDUCATION, LANGUAGES, PROFILE, STATS, TOOLKIT } from "../content/site";
+import { BIO, CERTIFICATIONS, EDUCATION, LANGUAGES, PROFILE, TOOLKIT } from "../content/site";
+import GlobalReach from "../components/GlobalReach";
 import Reveal from "../components/Reveal";
 import { useTitle } from "../lib/hooks";
 
@@ -37,14 +38,7 @@ export default function About() {
             </a>
           )}
 
-          <dl className="mt-16 grid grid-cols-2 gap-px bg-line border-y border-line">
-            {STATS.map((s, i) => (
-              <Reveal key={s.label} delay={i * 80} className="bg-ink py-7 pr-4 even:pl-8">
-                <dt className="eyebrow">{s.label}</dt>
-                <dd className="mt-2 font-serif text-[48px] leading-none">{s.value}</dd>
-              </Reveal>
-            ))}
-          </dl>
+          <GlobalReach />
 
           <Reveal className="mt-16 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-6">
             <p className="text-dim">Roles, companies and responsibilities, year by year.</p>
@@ -77,7 +71,7 @@ export default function About() {
                   </li>
                 ))}
               </ul>
-              <p className="eyebrow mt-12 mb-4">Languages</p>
+              <p className="eyebrow mt-12 mb-4">Languages spoken</p>
               <p className="text-dim">{LANGUAGES.join(" · ")}</p>
             </Reveal>
             <Reveal delay={80}>

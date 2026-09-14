@@ -34,15 +34,37 @@ export const PROFILE = {
 
 export const BIO = [
   "I'm a cinematographer, editor and motion designer with over ten years in video production, motion graphics and brand content. I'm at home on set with cine cameras, lighting, green screen and multi-cam setups — and just as much in the edit suite, cutting, grading and animating the finished piece.",
-  "Today I'm a Visual Design Senior Analyst at Accenture in Mumbai, finishing and localising campaigns for a global client across 15–20 countries. Before that I led LATAM video operations at Movate, grew from media executive to associate manager at iNeuron (Physics Wallah), and freelanced for brands like Bewakoof, Manyavar, Tradejini, Radware and Log9 Materials.",
+  "Today I'm a Visual Design Senior Analyst at Accenture in Mumbai, finishing and localising campaigns for a global client across 15–20 countries and 15–20+ languages, from EMEA to LATAM and APAC. Before that I led LATAM video operations at Movate, grew from media executive to associate manager at iNeuron (Physics Wallah), and freelanced for brands like Bewakoof, Manyavar, Tradejini, Radware and Log9 Materials.",
 ];
 
 export const STATS = [
   { value: "10+", label: "Years of craft" },
+  { value: "15–20+", label: "Languages localised" },
   { value: "15–20", label: "Countries reached" },
-  { value: "EN · ES", label: "Video produced in" },
-  { value: "3", label: "Languages spoken" },
+  { value: "3", label: "Global regions" },
 ];
+
+// Localisation and global delivery, shown on the About page
+export const LOCALISATION = {
+  languages: [
+    { native: "English", name: "English" },
+    { native: "Español", name: "Spanish", lang: "es" },
+    { native: "Türkçe", name: "Turkish", lang: "tr" },
+    { native: "中文", name: "Chinese", lang: "zh" },
+    { native: "العربية", name: "Arabic", lang: "ar", dir: "rtl" },
+    { native: "हिन्दी", name: "Hindi", lang: "hi" },
+    { native: "বাংলা", name: "Bengali", lang: "bn" },
+  ],
+  more: "and more — 15–20+ languages in all",
+  // Live clocks use each region's reference time zone
+  regions: [
+    { code: "EMEA", name: "Europe, Middle East & Africa", timeZone: "Europe/London" },
+    { code: "LATAM", name: "Latin America", timeZone: "America/Sao_Paulo" },
+    { code: "APAC", name: "Asia-Pacific", timeZone: "Asia/Singapore" },
+    { code: "Base", name: "Mumbai, India", timeZone: "Asia/Kolkata" },
+  ],
+  services: ["Transcreation", "Multi-language subtitling", "Timed-text QC", "Aspect-ratio adaptations", "Platform-ready exports"],
+};
 
 export const DISCIPLINES = [
   {
@@ -89,6 +111,7 @@ export const CERTIFICATIONS = [
   "Learning How to Shoot Video at Home",
 ];
 
+// Languages spoken
 export const LANGUAGES = ["English", "Hindi", "Bengali"];
 
 // Brands and teams from your resume first; the last four came from the old site — keep only if accurate.
@@ -109,4 +132,46 @@ export const CLIENTS = [
   "Target Test Prep",
   "Dekho Andaman",
   "Red Wolf",
+];
+
+// Creators and educators you've worked with, shown on the home page
+export const COLLABORATIONS = {
+  photos: [
+    {
+      src: "/images/collabs/group-ineuron.jpg",
+      alt: "Gourav with Hitesh Choudhary, Navin Reddy, My Sir G, Mukesh Otwani, 5 Minutes Engineering and Sudhanshu at iNeuron",
+      caption: "At iNeuron with Hitesh Choudhary, Navin Reddy, My Sir G, Mukesh Otwani, 5 Minutes Engineering and Sudhanshu",
+      lead: true,
+      position: "50% 80%",
+    },
+    { src: "/images/collabs/krish-naik.jpg", alt: "Gourav with Krish Naik", caption: "With Krish Naik" },
+    { src: "/images/collabs/raj-shamani.jpg", alt: "Gourav with Raj Shamani", caption: "With Raj Shamani", position: "50% 30%" },
+  ],
+  names: [
+    "Hitesh Choudhary",
+    "Navin Reddy",
+    "Krish Naik",
+    "Raj Shamani",
+    "My Sir G",
+    "Mukesh Otwani",
+    "5 Minutes Engineering",
+    "Sudhanshu",
+  ],
+};
+
+// Set stills for the "Behind the lens" gallery on the home page
+export const STILLS = [
+    { src: "/images/stills/still-7489.jpg", frame: "7489", w: 1600, h: 1066, alt: "At the desk with lenses, planning the next shot" },
+    { src: "/images/stills/still-7535.jpg", frame: "7535", w: 1066, h: 1600, alt: "Rigging a camera in a wide studio space" },
+    { src: "/images/stills/still-7506.jpg", frame: "7506", w: 1066, h: 1600, alt: "Over the shoulder, camera on a gimbal" },
+    { src: "/images/stills/still-7538.jpg", frame: "7538", w: 1066, h: 1600, alt: "Checking the camera before a take" },
+    { src: "/images/stills/still-7545.jpg", frame: "7545", w: 1066, h: 1600, alt: "Framing a shot handheld" },
+    { src: "/images/stills/still-7485.jpg", frame: "7485", w: 1600, h: 1066, alt: "Behind the monitor at the edit desk" },
+    { src: "/images/stills/still-7539.jpg", frame: "7539", w: 1066, h: 1600, alt: "Balancing the gimbal on the desk" },
+    { src: "/images/stills/still-7563.jpg", frame: "7563", w: 1066, h: 1600, alt: "Adjusting the camera on its gimbal" },
+    { src: "/images/stills/still-7546.jpg", frame: "7546", w: 1066, h: 1600, alt: "Setting up the gimbal in a wide frame" },
+    { src: "/images/stills/still-7554a.jpg", frame: "7554", w: 1066, h: 1600, alt: "Seated with the camera between takes" },
+    { src: "/images/stills/still-7562.jpg", frame: "7562", w: 1066, h: 1600, alt: "Close on the camera and gimbal" },
+    { src: "/images/stills/still-7554b.jpg", frame: "7554", w: 1066, h: 1600, alt: "A wide frame between takes" },
+    { src: "/images/stills/still-7565.jpg", frame: "7565", w: 1066, h: 1600, alt: "Reviewing footage on a laptop" },
 ];
